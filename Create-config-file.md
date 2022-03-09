@@ -1,7 +1,7 @@
 This section will describe the steps to help you create config files to run your application.
 For tests, we use http://localhost:81/, which is configured for nginx, since requests such as HTTP get, HTTP head are required, and the launcher also has a resume file.<br>
 <br>
-First you need to load the main and test project
+First you need to load the release and test project
 ```
 git clone https://github.com/gdevby/desktop-starter-launch-update-bootstrap.git
 git clone https://github.com/gdevby/starter-app.git
@@ -45,4 +45,4 @@ java -jar target/starter-core-1.0.jar -uriAppConfig http://locahost:81/starter-a
 _starter-app is the name of your application that you specified when generating configs. The default is starter-app_
 <br>
 
-For the main application, you need to change the value in the starter-core module in the by.gdev.model.StarterAppConfig#DEFAULT_CONFIG class to your URI and compile this module.
+For the release application, you need to change the value in the starter-core module in the by.gdev.model.StarterAppConfig#DEFAULT_CONFIG class to your URI and compile this module.
