@@ -10,7 +10,7 @@ Examples will be in installers
 ### Training
 
 To create an installer for the Windows system, we will use the Nsis program, which can be downloaded from the link
-[install Nsis](https://nsis.sourceforge.io/Download).<br>
+[install NSIS](https://nsis.sourceforge.io/Download).<br>
 Additionally, you need to download 2 plugins [Inect](https://nsis.sourceforge.io/Inetc_plug-in) and [Nsis7z](https://nsis.sourceforge.io/Nsis7z_plug-in).<br> 
 Then right click on the archive->Extract all..._>Select directory where installed NSIS<br>
 Download the finished archive which contains the script and the icon for [link](https://github.com/gdevby/starter-app/raw/master/example-compiled-app/example.zip) and unzip it.<br>
