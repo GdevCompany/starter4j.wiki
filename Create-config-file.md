@@ -15,7 +15,7 @@ After that, you need to go to the config-generator directory to create configs
 ```
 cd config-generator
 ``` 
-This module supports a number of arguments with which you can customize applications for yourself, you can see the full list of arguments [README.md](https://github.com/gdevby/desktop-starter-launch-update-bootstrap/blob/master/config-generator/README.md) and [README_RU](https://github.com/gdevby/desktop-starter-launch-update-bootstrap/blob/master/config-generator/README_RU.md).
+This module supports a number of arguments with which you can customize applications for yourself, you can see the full list of arguments [README.md](https://github.com/gdevby/desktop-starter-launch-update-bootstrap/blob/master/config-generator/README.md).
 After that, run the executable jar file with the command
 ```
 java -jar target/config-generator-1.0.jar -url http://localhost:81/
