@@ -37,7 +37,7 @@ An example of how the structure should look like on the server can be found by c
 <br>
 
 There are two ways to start downloading and running our test desktop application: <br>
-1)Installer. You can find out how to create an installer for your OS in the section [**Creating Installers**](https://github.com/emanual014/desktop-starter-launch-update-bootstrap/wiki/Creating-Installers)<br>
+1)Installer. You can find out how to create an installer for your OS in the section [**Creating Installers**](https://github.com/gdevby/desktop-starter-launch-update-bootstrap/wiki/Create-config-file)<br>
 2)Starter-core. To do this, go to the directory starter-core and run the command
 ```
 java -jar target/starter-core-1.0.jar -uriAppConfig http://locahost:81/starter-app/
