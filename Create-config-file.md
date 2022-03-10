@@ -1,7 +1,7 @@
 This section will describe the steps to help you create config files to run your application.
 For tests, we use http://localhost:81/, which is configured for nginx, since requests such as HTTP get, HTTP head are required, and the launcher also has a resume file.<br>
 <br>
-First you need to load the release and test project
+First you need to load the core starter project and test project
 ```
 git clone https://github.com/gdevby/desktop-starter-launch-update-bootstrap.git
 git clone https://github.com/gdevby/starter-app.git
