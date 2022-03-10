@@ -116,7 +116,7 @@ Create project directory
 ```
 mkdir starter
 ```
-Next, you need to place _starter-core-1.0.jar_ from the directory _starter-core/target/_ into the _starter_ directory<br>
+Next, you need to place _starter-core-1.0.jar_ from the directory _starter-core/target/_ in the _starter_ directory<br>
 By default, a cup of coffee is used as an icon, to add your own icon, you need to create a file with the .icns extension and run the following commands:
 ```
 # curl -O specify the path to the icon
