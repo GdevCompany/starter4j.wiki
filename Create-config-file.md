@@ -46,3 +46,5 @@ _starter-app is the name of your application that you specified when generating 
 <br>
 
 For the release application, you need to change the value in the starter-core module in the by.gdev.model.StarterAppConfig#DEFAULT_CONFIG class to your URI and compile this module.
+
+*The launcher will wait for the message "starter can be closed" in the log from the running desktop application, this means that the program has started correctly and when the launcher receives this message it will complete its process. And the desktop application process will continue to work.
