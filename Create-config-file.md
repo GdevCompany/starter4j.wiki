@@ -24,14 +24,11 @@ In this example, we indicated that our configs will be available at _http://loca
 Each version of the application has its own config, for example, starter-app/1.0/appConfig.json<br>
 When the launcher is started it takes the latest starter-app/appConfig.json config on the server.<br>
 
-After that, two directories will appear:
-1) _jres_configuration_default_ at the project root _config-generator_, which stores the generated jre configs. <br>
-2) _target/out/starter-app_ (or any other name that you specify), contains configuration files for your desktop application.<br>
+After that, the _target/out/starter-app_ directory (or whatever name you specify) will appear, which contains the configuration files for your desktop application.<br>
 
 Now we need to upload the configuration files to the server, for this we need:
 1) Copy directory _starter-app_ to the server from _target/out/starter-app_
-2) Copy directory _jres_configuration_default_ in _starter-app_
-3) Copy directory _jres_default_ in _starter-app_ from _starter-app/example-compiled-app/jres_default_
+2) Copy directory _jres_default_ in _starter-app_ from _starter-app/example-compiled-app/jres_default_
 
 An example of how the structure should look like on the server can be found by clicking on [link](https://github.com/gdevby/starter-app/tree/master/example-compiled-app/server). 
 <br>
