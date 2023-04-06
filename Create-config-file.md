@@ -26,9 +26,9 @@ When the launcher is started it takes the latest starter-app/appConfig.json conf
 
 After that, the _target/out/starter-app_ directory (or whatever name you specify) will appear, which contains the configuration files for your desktop application.<br>
 
-Now we need to upload the configuration files to the server, for this we need:
-1) Copy directory _starter-app_ to the server from _target/out/starter-app_
-2) Copy directory _jres_default_ in _starter-app_ from _starter-app/example-compiled-app/jres_default_
+Now we need to upload the configuration files to a remote server, for this we need:
+1) Copy directory _starter-app_ to a remote server from _target/out/starter-app_
+2) Copy directory _jres_default_ in _starter-app_ (to a remote server) from _starter-app/example-compiled-app/jres_default_
 
 An example of how the structure should look like on the server can be found by clicking on [link](https://github.com/gdevby/starter-app/tree/master/example-compiled-app/server). 
 <br>
