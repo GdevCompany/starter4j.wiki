@@ -39,7 +39,7 @@ C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Buil
 <img align="middle" width="400" src="https://user-images.githubusercontent.com/48221408/232994001-13da4078-b532-4696-8741-de75847f80d7.jpg"
 alt="vs dev console" />
 <br>
-Далее из командной стоки можно создать собственный исполняемый файл. Перейдите в директорию где находится jar файл и выполните команду:
+Далее из командной строки можно создать собственный исполняемый файл. Перейдите в директорию где находится jar файл и выполните команду:
 ```
 native-image -jar starter.jar starter
 ```
