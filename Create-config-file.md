@@ -39,6 +39,8 @@ There are two ways to start downloading and running our test desktop application
 ```
 java -jar target/starter-core-1.0.jar -uriAppConfig http://locahost:81/starter-app/
 ```
+Parameters for running [**starter-core**](https://github.com/gdevby/desktop-starter-launch-update-bootstrap/tree/master/starter-core)
+
 _starter-app is the name of your application that you specified when generating configs. The default is starter-app_
 <br>
 
