@@ -1,3 +1,5 @@
+СТАТЬЯ НЕ РАБОТАЕТ. ПРИЧИНА: https://github.com/oracle/graal/issues/3084
+
 ### Установка GraalVM
 
 Загрузите GraalVM из репозитория [GraalVM Releases на GitHub](https://github.com/graalvm/graalvm-ce-builds/releases) . Выберите нужную версию Java, после чего разархивируйте архив.<br>
