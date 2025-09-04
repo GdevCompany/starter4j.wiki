@@ -61,7 +61,7 @@ Description a shortcut fields<br>
 <br>Version - version
 <br>Name - name of the shortcut
 <br>Comment - description of the shortcut
-<br>Exec - application launch command, after jar files you can specify installer launch arguments. Full list of [arguments](https://github.com/gdevby/desktop-starter-launch-update-bootstrap/blob/master/starter-core/README_RU.md)
+<br>Exec - application launch command, after jar files you can specify installer launch arguments. Full list of [arguments](https://github.com/gdevby/starter4j/blob/master/starter-core/README_RU.md)
 <br>Icon - path to the icon, specify only the name
 <br>Terminal - the value is displayed by running the application in the terminal
 <br>Type - application type
