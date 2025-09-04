@@ -3,19 +3,19 @@ For tests, we use http://localhost:81/, which is configured for nginx, since req
 <br>
 First you need to load the core starter project and test project
 ```
-git clone https://github.com/gdevby/desktop-starter-launch-update-bootstrap.git
+git clone https://github.com/gdevby/starter4j.git
 git clone https://github.com/gdevby/starter-app.git
 ```
 Go to the directory and build the project
 ```
-cd desktop-starter-launch-update-bootstrap 
+cd starter4j 
 mvn clean install
 ```
 After that, you need to go to the config-generator directory to create configs
 ```
 cd config-generator
 ``` 
-This module supports a number of arguments with which you can customize applications for yourself, you can see the full list of arguments [README.md](https://github.com/gdevby/desktop-starter-launch-update-bootstrap/blob/master/config-generator/README.md).
+This module supports a number of arguments with which you can customize applications for yourself, you can see the full list of arguments [README.md](https://github.com/gdevby/starter4j/blob/master/config-generator/README.md).
 After that, run the executable jar file with the command
 ```
 java -jar target/config-generator-1.0.jar -url http://localhost:81/
@@ -34,12 +34,12 @@ An example of how the structure should look like on the server can be found by c
 <br>
 
 There are two ways to start downloading and running our test desktop application: <br>
-1)Installer. You can find out how to create an installer for your OS in the section [**Creating Installers**](https://github.com/gdevby/desktop-starter-launch-update-bootstrap/wiki/Creating-Installers)<br>
+1)Installer. You can find out how to create an installer for your OS in the section [**Creating Installers**](https://github.com/gdevby/starter4j/wiki/Creating-Installers)<br>
 2)Starter-core. To do this, go to the directory starter-core and run the command
 ```
 java -jar target/starter-core-1.0.jar -uriAppConfig http://locahost:81/starter-app/
 ```
-Parameters for running [**starter-core**](https://github.com/gdevby/desktop-starter-launch-update-bootstrap/tree/master/starter-core)
+Parameters for running [**starter-core**](https://github.com/gdevby/starter4j/tree/master/starter-core)
 
 _starter-app is the name of your application that you specified when generating configs. The default is starter-app_
 <br>
