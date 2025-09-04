@@ -1,1 +1,1 @@
-Welcome to the desktop-starter-launch-update-bootstrap wiki!
+Welcome to the starter4j wiki!
