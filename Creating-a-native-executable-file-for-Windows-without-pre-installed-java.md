@@ -1,49 +1,70 @@
-### Install GraalVM
+# Requirements
 
-Download GraalVM from the [GraalVM Releases на GitHub](https://github.com/graalvm/graalvm-ce-builds/releases). Select a Java version, then unzip the archive.<br>
-Then you need to set the variables _PATH_ и _JAVA_HOME_. Being mindful that there may be multiple JDKs installed on the machine. Open a Windows command prompt and run the following commands. 
-```
-setx /M PATH “C:\Program Files\<graalvm install dir>\bin;%PATH%” 
-setx /M JAVA_HOME “C:\Program Files\<graalvm install dir>”
-```
-To verify if GraalVM is installed successfully, restart the command prompt and execute command:
-```
-java -version
-```
-<img align="middle" width="1000" src="https://user-images.githubusercontent.com/48221408/232991717-907036e6-a74a-444c-8060-b8bada12ad9e.jpg"
-alt="GraalVM version" />
+Native executable generation is performed using the **GraalVM Native Image Maven Plugin**.<br>
+The following software is required to build the native executable:
 
-Add Native Image support in GraalVM. GraalVM comes with a package manager, gu, that downloads and installs packages not included in the core distribution. 
+* GraalVM distribution with JavaFX support (for example, Liberica Native Image Kit (NIK) for the corresponding Java version);
+* Visual Studio Build Tools and Windows SDK.
+
+## Installing GraalVM
+
+Download the distribution from the official [Liberica Native Image Kit website](https://bell-sw.com/liberica-native-image-kit/) (select the Full version, which includes JavaFX support).<br>
+After downloading, extract the archive and set the GRAALVM_HOME environment variable to the installation directory.
+
 ```
-cd %JAVA_HOME%\bin
-gu install native-image
+setx /M GRAALVM_HOME "C:\Program Files\<graalvm install dir>"
 ```
-Check for installed features to see if Native Image was added:
+
+## Installing Visual Studio Build Tools and Windows SDK
+
+Building native executables on Windows requires Visual Studio Build Tools and Microsoft Visual C++ (MSVC).<br>
+Download Visual Studio Build Tools from the official website: [visualstudio.microsoft.com.](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=BuildTools&rel=16)<br>
+Run the installer and select the Desktop development with C++ workload. In the Installation details pane, make sure that Windows SDK is selected, then click Install.<br>
+
+Once Visual Studio Build Tools and the Windows SDK are installed, the environment is ready for building native executables.
+
+# Project Build Configuration
+
+Native executable generation is provided by the **native** Maven profile. During execution of `mvn package -Pnative`
+
+the plugin automatically:
+
+* invokes GraalVM Native Image;
+* compiles the application;
+* generates the native .exe executable.
+
+## Build Arguments
+
+Additional arguments in the `buildArgs` section customize the native image generation process.
+
+| Argument | Description |
+| --- | --- |
+| `-march=compatibility` | Compiles the application using a CPU instruction set compatible with most x64 processors. This allows the generated executable to run on a wider range of machines. |
+| `--enable-url-protocols=https` | Enables HTTPS protocol support in the native executable. Required for secure network communication. |
+| `-H:NativeLinkerOption=/SUBSYSTEM:WINDOWS` | Passes the option to the Microsoft linker, creating the application as a Windows GUI application without displaying a console window. |
+| `-H:NativeLinkerOption=/ENTRY:mainCRTStartup` | Specifies the Windows GUI entry point. Used together with the previous option to ensure the application starts correctly without a console window. |
+
+## Configuration Files
+
+When generating a native image, GraalVM performs static analysis of the application during compilation. However, some Java features cannot be determined statically, for example:
+
+* reflection;
+* dynamic class loading;
+* resource access;
+* serialization.
+
+For these cases, GraalVM uses configuration files. These files can be generated automatically using the **Native Image Agent**, which records the application's runtime behavior. To generate the configuration, run the packaged JAR with the agent enabled:
+
 ```
-gu list
+%GRAALVM_HOME%\bin\java -agentlib:native-image-agent=config-merge-dir=./agent-data -jar starter-core-<version>.jar
 ```
-<img align="middle" width="600" src="https://user-images.githubusercontent.com/48221408/232992820-2673427f-9fa7-4142-a554-69693c50207e.jpg"
-alt="gu list function" />
-### Install Visual Studio Build Tools и Windows 10 SDK 
-On Windows, for creating Native Image requires Visual Studio Code and Microsoft Visual C++(MSVC).<br>
-Download the Visual Studio Build Tools  (C development environment) from [visualstudio.microsoft.com.](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=BuildTools&rel=16)<br>
-Start the Visual Studio Build Tools installation by clicking on .exe file.<br>
-Check the Desktop development with C++ box in the main window. Also, on the right side under «Installation Details», choose Windows 10 SDK, and click the «Install».<br>
-Now that you have the Windows 10 SDK and Visual Studio tools installed, you can start using GraalVM Native Image.<br>
-On Windows, the native-image builder will only work when it’s executed from the x64 Native Tools Command Prompt.<br>
-Use this command if you have the Visual Studio Build Tools installed: 
+
+While the application is running, it is recommended to execute the main user scenarios so that the agent can collect information about all dynamically used features.
+
+By default, **native-maven-plugin** searches for configuration files in the following directory:
+
 ```
-C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat
+src/main/resources/META-INF/native-image/
 ```
-Alternatively, you can launch a Dev command prompt from the Visual Studio 2019.<br>
-<img align="middle" width="400" src="https://user-images.githubusercontent.com/48221408/232994001-13da4078-b532-4696-8741-de75847f80d7.jpg"
-alt="vs dev console" />
-<br>
-You can then create your own executable file from the command line. Go to the directory where the jar file is located and run the command:
-```
-native-image -jar starter.jar starter
-```
-Then you can run the executable file: 
-```
-./starter
-```
+
+Simply copy the files generated by the agent (`reflect-config.json`, `resource-config.json`, `jni-config.json`, `proxy-config.json`, `serialization-config.json`, and others) into this directory. During the build, the plugin automatically detects these files and passes them to GraalVM Native Image, so no additional configuration in pom.xml is required.
