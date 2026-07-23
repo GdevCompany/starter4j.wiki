@@ -1,56 +1,62 @@
-СТАТЬЯ НЕ РАБОТАЕТ. ПРИЧИНА: https://github.com/oracle/graal/issues/3084
+# Требования
 
-### Установка GraalVM
+Создание нативного исполняемого файла осуществляется с помощью **GraalVM Native Image Maven Plugin**.<br>
+Для сборки необходимы:
+* дистрибутив GraalVM, поддерживающий JavaFX (например, Liberica Native Image Kit (NIK) соответствующей версии Java);
+* инструменты сборки Visual Studio и Windows SDK.
 
-Загрузите GraalVM из репозитория [GraalVM Releases на GitHub](https://github.com/graalvm/graalvm-ce-builds/releases) . Выберите нужную версию Java, после чего разархивируйте архив.<br>
-Затем необходимо настроить переменные _PATH_ и _JAVA_HOME_. Необходимо помнить о том, что на машине может быть установлено несколько JDK. Откройте командную строку Windows и выполните следующие команды. 
-```
-setx /M PATH “C:\Program Files\<graalvm install dir>\bin;%PATH%” 
-setx /M JAVA_HOME “C:\Program Files\<graalvm install dir>”
-```
-Чтобы убедиться, что GraalVM успешно установлен, перезапустите командную строку и выполните  команду:
-```
-java -version
-```
-<img align="middle" width="1000" src="https://user-images.githubusercontent.com/48221408/232991717-907036e6-a74a-444c-8060-b8bada12ad9e.jpg"
-alt="GraalVM version" />
+## Установка GraalVM
 
-Добавить поддержку Native Image в GraalVM. GraalVM поставляется с менеджером пакетов, gu, который загружает и устанавливает пакеты, не включенные в основной дистрибутив. 
+Загрузите дистрибутив с официального [сайта](https://bell-sw.com/liberica-native-image-kit/) (выберите тип версии Full, она включает поддержку JavaFX).<br>
+После загрузки распакуйте архив и установите переменную среды GRAALVM_HOME, указывающую на данный каталог.
+
 ```
-cd %JAVA_HOME%\bin
-gu install native-image
+setx /M GRAALVM_HOME "C:\Program Files\<graalvm install dir>"
 ```
-Проверьте установленные функции, чтобы увидеть, был ли добавлен Native Image:
-```
-gu list
-```
-<img align="middle" width="600" src="https://user-images.githubusercontent.com/48221408/232992820-2673427f-9fa7-4142-a554-69693c50207e.jpg"
-alt="gu list function" />
-### Установка инструментов сборки Visual Studio и Windows 10 SDK 
+
+## Установка инструментов сборки Visual Studio и Windows SDK 
 В Windows для создания собственного образа требуется Visual Studio Code и Microsoft Visual C++ (MSVC).<br>
 Загрузите инструменты сборки Visual Studio (среда разработки C) с сайта [visualstudio.microsoft.com.](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=BuildTools&rel=16)<br>
 Запустите установку Visual Studio Build Tools, запустив .exe файл.<br>
-Установите флажок Разработка рабочего стола на C++ в главном окне. Кроме того, справа в разделе «Сведения об установке» выберите Windows 10 SDK и нажмите кнопку «Установить».<br>
-Теперь, когда у вас установлены Windows 10 SDK и инструменты Visual Studio, вы можете приступить к использованию GraalVM Native Image.<br>
-В Windows native-imageBuilder будет работать только при запуске из командной строки x64 Native Tools.<br>
-Используйте эту команду, если у вас установлены инструменты сборки Visual Studio: 
+Установите флажок Разработка классических приложений на C++ в главном окне. Кроме того, справа в разделе «Сведения об установке» выберите Windows SDK и нажмите кнопку «Установить».<br>
+Теперь, когда у вас установлены Windows SDK и инструменты Visual Studio, вы можете приступить к сборке нативного образа.
+
+# Настройки сборки проекта
+
+Создание нативного исполняемого файла производится профилем **native**. Во время выполнения `mvn package -Pnative` плагин автоматически:
+* запускает GraalVM Native Image;
+* компилирует приложение;
+* создает исполняемый .exe файл.
+
+## Параметры сборки
+
+Дополнительные аргументы в секции `buildArgs` плагина позволяют настроить процесс создания нативного образа:
+
+| Аргумент | Описание |
+| --- | --- |
+| `-march=compatibility` | Компилирует приложение с использованием базового набора инструкций процессора, совместимого с большинством старых процессоров. Благодаря этому собранное приложение может запускаться на разных компьютерах. |
+| `--enable-url-protocols=https` | Добавляет поддержку HTTPS-протокола в нативное приложение. Необходим для корректной работы сетевых запросов по защищенному соединению. |
+| `-H:NativeLinkerOption=/SUBSYSTEM:WINDOWS` | Передает параметр линкеру Microsoft и создает приложение как графическое. Благодаря этому при запуске не отображается консольное окно. |
+| `-H:NativeLinkerOption=/ENTRY:mainCRTStartup` &nbsp;&nbsp;&nbsp; | Задает точку входа приложения для графической подсистемы Windows. Используется совместно с предыдущим параметром для корректного запуска приложения без консоли. |
+
+## Конфигурационные файлы
+
+При создании нативного образа GraalVM выполняет анализ кода во время компиляции. Однако некоторые возможности Java невозможно определить статически, например:
+* рефлексия;
+* динамическая загрузка классов;
+* доступ к ресурсам;
+* сериализация;
+
+Для таких случаев используются специальные конфигурационные файлы. Они создаются автоматически с помощью Native Image Agent, который анализирует работу приложения во время его выполнения. Для генерации конфигурации необходимо запустить собранный JAR-файл с агентом:
+
 ```
-C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat
-```
-Кроме того, вы можете запустить командную строку Dev из интерфейса Visual Studio 2019.<br>
-<img align="middle" width="400" src="https://user-images.githubusercontent.com/48221408/232994001-13da4078-b532-4696-8741-de75847f80d7.jpg"
-alt="vs dev console" />
-<br>
-Далее из командной строки можно создать собственный исполняемый файл. Перейдите в директорию где находится jar файл и выполните команду:
-```
-native-image -jar starter.jar starter
-```
-После чего можно запустить исполняемый файл: 
-```
-./starter
+%GRAALVM_HOME%/bin/java -agentlib:native-image-agent=config-merge-dir=./agent-data -jar starter-core-<version>.jar
 ```
 
+Во время работы приложения рекомендуется выполнить основные пользовательские сценарии, чтобы агент сохранил информацию обо всех используемых динамических возможностях.
 
-
-
-
+По умолчанию **native-maven-plugin** ищет эти файлы в каталоге:
+```
+src/main/resources/META-INF/native-image/
+```
+Так все файлы, созданные с помощью агента (`reflect-config.json`, `resource-config.json`, `jni-config.json`, `proxy-config.json` и `serialization-config.json`), достаточно поместить в данный каталог. Во время сборки плагин автоматически обнаружит их и передаст GraalVM Native Image, поэтому дополнительная настройка в pom.xml не требуется.
