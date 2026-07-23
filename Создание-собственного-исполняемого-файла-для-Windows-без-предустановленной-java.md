@@ -60,3 +60,7 @@ setx /M GRAALVM_HOME "C:\Program Files\<graalvm install dir>"
 src/main/resources/META-INF/native-image/
 ```
 Так все файлы, созданные с помощью агента (`reflect-config.json`, `resource-config.json`, `jni-config.json`, `proxy-config.json` и `serialization-config.json`), достаточно поместить в данный каталог. Во время сборки плагин автоматически обнаружит их и передаст GraalVM Native Image, поэтому дополнительная настройка в pom.xml не требуется.
+
+# Дополнительные требования
+
+В системе, на которой приложение будет запускаться, необходимо наличие Microsoft Visual C++ Redistributable. Можно установить по [ссылке](https://aka.ms/vs/17/release/vc_redist.x64.exe) (Единый пакет, который заменяет все версии 2015–2022)
