@@ -61,6 +61,68 @@ src/main/resources/META-INF/native-image/
 ```
 Так все файлы, созданные с помощью агента (`reflect-config.json`, `resource-config.json`, `jni-config.json`, `proxy-config.json` и `serialization-config.json`), достаточно поместить в данный каталог. Во время сборки плагин автоматически обнаружит их и передаст GraalVM Native Image, поэтому дополнительная настройка в pom.xml не требуется.
 
+## Ресурсы Windows
+
+Помимо стандартной конфигурации GraalVM Native Image, при необходимости в создаваемый исполняемый файл можно встроить дополнительные ресурсы Windows, такие как:
+
+- иконка приложения;
+- информация о версии;
+- название продукта;
+- описание приложения;
+- сведения о компании;
+- другие метаданные, отображаемые в свойствах файла Windows.
+
+Для этого в профиль **native** необходимо добавить дополнительный аргумент:
+
+```
+<buildArg>-H:NativeLinkerOption=${project.basedir}/app.res</buildArg>
+```
+
+Во время сборки данный параметр передает компоновщику Microsoft скомпилированный файл ресурсов `app.res`, который встраивается в создаваемый .exe файл.
+Исходный файл ресурсов имеет расширение .rc и располагается в корне проекта. Пример содержимого `app.rc`:
+```
+LANGUAGE 0, 0
+
+1 ICON "icon.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40000L
+FILETYPE 0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904E4"
+        BEGIN
+            VALUE "CompanyName", "..."
+            VALUE "FileDescription", "..."
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "..."
+            VALUE "LegalCopyright", "..."
+            VALUE "OriginalFilename", "..."
+            VALUE "ProductName", "..."
+            VALUE "ProductVersion", "1.0.0.0"
+        END
+    END
+
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 0x04E4
+    END
+END
+```
+
+Перед сборкой проекта  этот файл необходимо скомпилировать в бинарный файл ресурсов `app.res`.
+Для этого используется **Microsoft Resource Compiler**, входящий в состав Windows SDK.
+Команду необходимо выполнять из **x64 Native Tools Command Prompt for Visual Studio**:
+
+```
+rc.exe app.rc
+```
+
+После успешного выполнения рядом появится необходимый файл, который будет использоваться при сборке нативного приложения.
+
 # Дополнительные требования
 
 В системе, на которой приложение будет запускаться, необходимо наличие Microsoft Visual C++ Redistributable. Можно установить по [ссылке](https://aka.ms/vs/17/release/vc_redist.x64.exe) (Единый пакет, который заменяет все версии 2015–2022)
