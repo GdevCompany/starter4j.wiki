@@ -26,3 +26,36 @@ home/pavel/jre17/jdk-17_linux-x64_bin/jdk-17.0.11/bin/jlink --module-path /home/
 4. В директории /home/pavel/jre17 создаться директория build в которой будет хранится ваша JRE с названием jre-17.0.11-linux-x64. Данную директорию заархивируйте в тип .zip.
 
 Вот и вся инструкция для создания JRE пускателя, эту JRE можно использовать для запуска пускателя.
+
+# Windows: UTF-8 манифест для java.exe / javaw.exe
+
+JRE на Windows по умолчанию использует системную ANSI-кодовую страницу (зависит от локали: CP1251, CP932 и т.д.). Нативный лаунчер java.exe при этом может не найти java.dll, если JRE лежит в пути с символами вне этой кодовой страницы (Например, русская Windows + японские символы в пути).
+
+Системная настройка «Использовать UTF-8 для поддержки языков мира» решает проблему для всей ОС, но её нежелательно требовать от пользователей. Поэтому решением является встраивание в манифест java.exe и javaw.exe параметра activeCodePage=UTF-8. Эффект тот же, но только для процесса Java, без изменения настроек Windows.
+
+Для работы требуется:
+* Windows SDK (mt.exe) - ставится с Visual Studio или Build Tools
+* x64 Native Tools Command Prompt for VS (или аналог с mt.exe в PATH)
+
+Инстукция:
+1. Перейдите в каталог с исполняемыми файлами и извлеките встроенные манифесты
+```
+mt -inputresource:"java.exe;#1"  -out:"java.manifest"
+mt -inputresource:"javaw.exe;#1" -out:"javaw.manifest"
+```
+2. Отредактируйте манифесты:
+
+Откройте java.manifest и javaw.manifest в текстовом редакторе.
+
+Найдите блок `<asmv3:windowsSettings> ... </asmv3:windowsSettings>` и добавьте внутрь (после строк с dpiAware, перед закрывающим тегом):
+
+```
+<activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage>
+```
+
+3. Вшейте манифесты обратно
+
+```
+mt -nologo -manifest:"java.manifest"  -outputresource:"java.exe;#1"
+mt -nologo -manifest:"javaw.manifest" -outputresource:"javaw.exe;#1"
+```
